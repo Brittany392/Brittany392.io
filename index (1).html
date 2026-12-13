@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<!--
+  index.html — Queen City Bloomsmith | Home Page
+  Tutorial 1: Document structure, metadata, character references, inline images
+  Tutorial 2: Semantic sectioning elements (header, nav, main, section, article, aside, footer)
+  Tutorial 3: Lists, tables, forms, box-model classes applied via CSS
+  Tutorial 5: Responsive layout, grid, flexbox, positioning — all via layout.css
+-->
+<html lang="en">
+
+<head>
+  <!-- Tutorial 1: Required metadata — charset, viewport, description, keywords, author -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Queen City Bloomsmith — Charlotte&apos;s premier floral boutique offering hand-crafted bouquets, seasonal arrangements, and bespoke event florals." />
+  <meta name="keywords"
+    content="florist, Charlotte, flowers, bouquets, floral arrangements, wedding flowers, Queen City Bloomsmith" />
+  <meta name="author" content="Queen City Bloomsmith" />
+  <!-- Tutorial 1: Open Graph meta for social sharing -->
+  <meta property="og:title" content="Queen City Bloomsmith | Charlotte&apos;s Floral Boutique" />
+  <meta property="og:description"
+    content="Hand-crafted bouquets and bespoke floral design in the heart of Charlotte, NC." />
+  <meta property="og:type" content="website" />
+
+  <title>Queen City Bloomsmith | Home</title>
+
+  <!-- Tutorial 1: Linking external CSS stylesheets -->
+  <link rel="stylesheet" href="formatting.css" />
+  <link rel="stylesheet" href="layout.css" />
+
+  <!-- Tutorial 1: Favicon (emoji-based SVG for universal browser support) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>" />
+</head>
+
+<body>
+
+  <!-- ============================================================
+       SITE HEADER & NAVIGATION
+       Tutorial 2: <header> semantic element
+       Tutorial 2: <nav> landmark with consistent links across all pages
+       layout.css: Flexbox navbar, sticky positioning
+  ============================================================ -->
+  <header class="site-header" role="banner">
+    <nav class="navbar wrapper" aria-label="Main navigation">
+
+      <!-- Brand / Logo -->
+      <a href="index.html" class="brand" aria-label="Queen City Bloomsmith Home">
+        <!-- Tutorial 1: Character reference — floral emoji via Unicode description -->
+        &#127800;<!-- &#127800; = 🌸 rose character reference -->
+        <span>
+          Queen City Bloomsmith
+          <span class="tagline">Charlotte&apos;s Floral Boutique</span>
+          <!-- Tutorial 1: &apos; = apostrophe character reference -->
+        </span>
+      </a>
+
+      <!-- Mobile hamburger button (toggle handled by inline JS below) -->
+      <button class="nav-toggle" aria-controls="nav-links" aria-expanded="false"
+        aria-label="Toggle navigation menu">&#9776;</button>
+      <!-- Tutorial 1: &#9776; = ☰ hamburger character reference -->
+
+      <!-- Navigation links — active class marks current page -->
+      <ul class="nav-links" id="nav-links" role="list">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <!-- Tutorial 1: &amp; = & character reference -->
+        <li><a href="shop.html#events">Events &amp; Weddings</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       MAIN CONTENT
+       Tutorial 2: <main> landmark element
+  ============================================================ -->
+  <main id="main-content" role="main">
+
+    <!-- ============================================================
+         HERO SECTION
+         Tutorial 2: <section> semantic element
+         layout.css: relative/absolute positioning, overflow hidden
+         formatting.css: text-shadow, pseudo-element decorations
+    ============================================================ -->
+    <section class="hero" aria-labelledby="hero-heading">
+
+      <!-- Tutorial 5: absolutely positioned badge over relative hero -->
+      <span class="hero-badge" aria-label="Promotion">Free delivery over $75</span>
+
+      <div class="wrapper hero-content">
+        <h1 id="hero-heading">
+          Blooms That Tell<br />Your Story
+        </h1>
+        <!-- Tutorial 2: <p> inside .hero uses descendant selector styling in formatting.css -->
+        <p>
+          Hand-crafted floral arrangements grown with intention and delivered
+          with love &mdash; right here in Charlotte, North&nbsp;Carolina.
+          <!-- Tutorial 1: &mdash; em dash | &nbsp; non-breaking space -->
+        </p>
+        <div style="display:flex; gap:1rem; flex-wrap:wrap; margin-top:1.5rem;">
+          <a href="shop.html" class="btn btn-primary">Shop Now</a>
+          <a href="about.html" class="btn btn-secondary">Our Story</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FEATURE STRIP
+         layout.css: Flexbox feature-strip
+    ============================================================ -->
+    <div class="feature-strip" role="list" aria-label="Why choose us">
+      <div class="feature-item" role="listitem">
+        <span class="icon" aria-hidden="true">&#127807;</span>
+        <!-- Tutorial 1: &#127807; = 🌷 tulip character reference -->
+        <strong>Locally Sourced</strong>
+        <p>Seasonal stems from NC farms</p>
+      </div>
+      <div class="feature-item" role="listitem">
+        <span class="icon" aria-hidden="true">&#9992;&#65039;</span>
+        <!-- Tutorial 1: &#9992; = ✈ plane (delivery) character reference -->
+        <strong>Same-Day Delivery</strong>
+        <p>Charlotte &amp; surrounding areas</p>
+      </div>
+      <div class="feature-item" role="listitem">
+        <span class="icon" aria-hidden="true">&#127873;</span>
+        <!-- Tutorial 1: &#127873; = 🎁 gift character reference -->
+        <strong>Custom Orders</strong>
+        <p>Weddings, events &amp; gifts</p>
+      </div>
+      <div class="feature-item" role="listitem">
+        <span class="icon" aria-hidden="true">&#9997;&#65039;</span>
+        <!-- Tutorial 1: &#9997; = ✍ writing hand — represents hand-crafted -->
+        <strong>Artisan Crafted</strong>
+        <p>Every stem placed with care</p>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         FEATURED ARRANGEMENTS — CSS GRID
+         Tutorial 2: <section> + <article> elements
+         layout.css: .cards-grid (CSS Grid, 3-column)
+         formatting.css: .card box model
+    ============================================================ -->
+    <section class="wrapper" aria-labelledby="featured-heading">
+      <h2 id="featured-heading" class="text-center">Featured Arrangements</h2>
+      <!-- Tutorial 2: h2 + p uses adjacent sibling selector in formatting.css -->
+      <p class="text-center">Curated selections for every occasion and season.</p>
+
+      <!-- Tutorial 5: CSS Grid layout — 3 columns desktop, responsive via media queries -->
+      <div class="cards-grid" role="list">
+
+        <!-- Tutorial 2: <article> for self-contained flower card -->
+        <article class="card" role="listitem">
+          <!-- Tutorial 1: Inline image with required alt, width, height attributes -->
+          <div class="img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1487530811015-780b8f08b3e5?w=600&q=80"
+              alt="Romantic red and white rose bouquet tied with twine"
+              width="600"
+              height="400"
+              loading="lazy"
+              style="width:100%;height:200px;object-fit:cover;border-radius:8px 8px 0 0;" />
+            <!-- Tutorial 5: Absolute-positioned caption overlay -->
+            <span class="img-caption">Crimson Romance</span>
+          </div>
+          <div style="padding:1rem;">
+            <h3>Crimson Romance</h3>
+            <!-- Tutorial 2: Descendant selector .card strong in formatting.css -->
+            <strong>$65.00</strong>
+            <p>
+              Classic red roses paired with cream ranunculus &mdash; a timeless
+              declaration of affection. Perfect for anniversaries and&nbsp;Valentine&rsquo;s Day.
+              <!-- Tutorial 1: &rsquo; = right single quotation mark -->
+            </p>
+            <a href="shop.html" class="btn btn-primary">Add to Cart</a>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1550159930-40066082a4fc?w=600&q=80"
+              alt="Soft pastel spring arrangement with peonies and ranunculus"
+              width="600"
+              height="400"
+              loading="lazy"
+              style="width:100%;height:200px;object-fit:cover;border-radius:8px 8px 0 0;" />
+            <span class="img-caption">Spring Reverie</span>
+          </div>
+          <div style="padding:1rem;">
+            <h3>Spring Reverie</h3>
+            <strong>$55.00</strong>
+            <p>
+              Soft peonies, blush ranunculus, and garden roses celebrate the
+              arrival of spring in every petal.
+            </p>
+            <a href="shop.html" class="btn btn-primary">Add to Cart</a>
+          </div>
+        </article>
+
+        <article class="card" role="listitem">
+          <div class="img-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?w=600&q=80"
+              alt="Wild sunflower and greenery rustic arrangement in terracotta vase"
+              width="600"
+              height="400"
+              loading="lazy"
+              style="width:100%;height:200px;object-fit:cover;border-radius:8px 8px 0 0;" />
+            <span class="img-caption">Golden Hour</span>
+          </div>
+          <div style="padding:1rem;">
+            <h3>Golden Hour</h3>
+            <strong>$48.00</strong>
+            <p>
+              Cheerful sunflowers and wild greenery in a rustic terracotta vase
+              &mdash; sun-soaked charm for any space.
+            </p>
+            <a href="shop.html" class="btn btn-primary">Add to Cart</a>
+          </div>
+        </article>
+
+      </div><!-- /.cards-grid -->
+
+      <div class="text-center mt-1">
+        <a href="shop.html" class="btn btn-secondary">View All Arrangements &#8594;</a>
+        <!-- Tutorial 1: &#8594; = → right arrow character reference -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         ABOUT SNAPSHOT — FLOAT LAYOUT
+         Tutorial 3: Float layout with clearfix
+         Tutorial 2: <section> sectioning element
+    ============================================================ -->
+    <section class="wrapper" aria-labelledby="about-snapshot-heading"
+      style="background-color:#fff; border-radius:12px; margin-top:2rem; padding:2.5rem;">
+
+      <div class="float-layout clearfix">
+        <!-- Tutorial 3: float: left for image -->
+        <div class="float-left">
+          <img
+            src="https://images.unsplash.com/photo-1508193638397-1c4234db14d8?w=700&q=80"
+            alt="Florist arranging fresh blooms in a sunny Charlotte studio"
+            width="700"
+            height="460"
+            loading="lazy"
+            style="width:100%;height:auto;border-radius:10px;border:3px solid #E8B4B8;" />
+        </div>
+
+        <!-- Text flows around floated image -->
+        <div>
+          <h2 id="about-snapshot-heading">Rooted in Charlotte</h2>
+          <!-- Tutorial 2: h2 + p adjacent sibling selector -->
+          <p>
+            Founded in 2018, Queen City Bloomsmith was born from a simple belief:
+            flowers should feel personal. We source our stems from local North&nbsp;Carolina
+            farms, partner with sustainable growers, and design every arrangement by hand.
+          </p>
+          <p>
+            Our studio sits in the heart of NoDa &mdash; Charlotte&rsquo;s arts district &mdash;
+            where creativity blooms as freely as the flowers we arrange.
+          </p>
+
+          <!-- Tutorial 2: <ul> semantic list element -->
+          <ul aria-label="Our commitments">
+            <li>&#10003; Sustainably sourced from NC farms</li>
+            <!-- Tutorial 1: &#10003; = ✓ checkmark character reference -->
+            <li>&#10003; Zero single-use plastic packaging</li>
+            <li>&#10003; Woman-owned small business</li>
+            <li>&#10003; Community floral education workshops</li>
+          </ul>
+
+          <a href="about.html" class="btn btn-primary mt-1">Meet the Team</a>
+        </div>
+      </div><!-- /.float-layout -->
+      <!-- Tutorial 3: clearfix clears float above -->
+    </section>
+
+    <!-- ============================================================
+         SEASONAL SPECIALS TABLE
+         Tutorial 3: HTML table with semantic markup
+         formatting.css: table border, nth-child row striping
+    ============================================================ -->
+    <section class="wrapper" aria-labelledby="specials-heading">
+      <h2 id="specials-heading" class="text-center">Seasonal Specials &mdash; November 2026</h2>
+      <p class="text-center">Limited quantities. Order early to secure your blooms.</p>
+
+      <!-- Tutorial 3: Table with thead, tbody, tfoot, scope attributes -->
+      <div style="overflow-x:auto;">
+        <table aria-describedby="specials-heading">
+          <thead>
+            <tr>
+              <th scope="col">Arrangement</th>
+              <th scope="col">Flowers Included</th>
+              <th scope="col">Size</th>
+              <th scope="col">Regular Price</th>
+              <th scope="col">Sale Price</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Tutorial 2: tr:nth-child(even) alternating row color in formatting.css -->
+            <tr>
+              <td>Harvest Warmth</td>
+              <td>Dahlias, marigolds, autumn leaves</td>
+              <td>Standard</td>
+              <td>$60.00</td>
+              <td><strong>$48.00</strong></td>
+            </tr>
+            <tr>
+              <td>Winter Whites</td>
+              <td>White roses, eucalyptus, pine</td>
+              <td>Large</td>
+              <td>$85.00</td>
+              <td><strong>$68.00</strong></td>
+            </tr>
+            <tr>
+              <td>Burgundy Bliss</td>
+              <td>Burgundy ranunculus, berries, ferns</td>
+              <td>Petite</td>
+              <td>$42.00</td>
+              <td><strong>$33.00</strong></td>
+            </tr>
+            <tr>
+              <td>Gratitude Garden</td>
+              <td>Mixed seasonal, dried botanicals</td>
+              <td>Standard</td>
+              <td>$55.00</td>
+              <td><strong>$44.00</strong></td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="5" style="font-size:0.85rem;color:#6b6b6b;padding-top:0.6rem;">
+                &#42; Sale prices valid through November 30, 2026. While supplies last.
+                <!-- Tutorial 1: &#42; = * asterisk character reference -->
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         CONTENT + SIDEBAR GRID (CSS Grid 2-column)
+         layout.css: .content-sidebar grid
+         Tutorial 5: CSS Grid, overflow, relative/absolute
+    ============================================================ -->
+    <section class="wrapper" aria-labelledby="tips-heading">
+      <div class="content-sidebar">
+
+        <!-- Main content column -->
+        <div>
+          <h2 id="tips-heading">Caring for Your Blooms</h2>
+          <!-- Tutorial 2: h2 + p adjacent sibling selector in formatting.css -->
+          <p>Fresh flowers last longer with a little extra attention. Follow these tips
+            to enjoy your Queen City Bloomsmith arrangement for up to two weeks.</p>
+
+          <!-- Tutorial 2: <ol> ordered list — numbered steps -->
+          <ol aria-label="Flower care steps">
+            <li>Trim stems at a 45&deg; angle before placing in water.
+              <!-- Tutorial 1: &deg; = ° degree symbol character reference -->
+            </li>
+            <li>Change the water every two days and re-trim stems each time.</li>
+            <li>Keep flowers away from direct sunlight and heat vents.</li>
+            <li>Remove wilted petals promptly to extend the life of remaining blooms.</li>
+            <li>Add a pinch of sugar or a copper penny to inhibit bacterial growth.</li>
+          </ol>
+
+          <!-- Tutorial 2: <dl> definition list for glossary -->
+          <h3 style="margin-top:1.5rem;">Floral Glossary</h3>
+          <dl>
+            <dt>Ranunculus</dt>
+            <dd>
+              A delicate, multi-layered bloom in the buttercup family &mdash; prized for
+              its paper-thin petals and rich color range.
+            </dd>
+            <dt>Foliage</dt>
+            <dd>Greenery or leafy stems used to add texture and fill to an arrangement.</dd>
+            <dt>Filler Flower</dt>
+            <dd>
+              Small blooms like baby&rsquo;s breath or waxflower used to add volume
+              between focal flowers.
+            </dd>
+          </dl>
+
+          <!-- Tutorial 2: <blockquote> semantic element -->
+          <blockquote cite="https://queencitybloomsmith.example.com">
+            &ldquo;Flowers are the music of the ground; from earth&rsquo;s lips spoken
+            without sound.&rdquo;
+            <!-- Tutorial 1: &ldquo; &rdquo; = curly quotation marks -->
+            <footer>&mdash; Edwin Curran</footer>
+          </blockquote>
+        </div>
+
+        <!-- Sidebar column — Tutorial 5: overflow-y scroll on long content -->
+        <aside aria-label="Quick links and promos">
+          <div class="card" style="background-color:#2D5016;color:#F5F0E8;margin-bottom:1.5rem;">
+            <h3 style="color:#E8B4B8;">&#127873; Gift Cards</h3>
+            <p style="color:rgba(245,240,232,0.85);">
+              Give the gift of blooms. Available in $25, $50, and $100 denominations.
+            </p>
+            <a href="shop.html" class="btn btn-primary" style="margin-top:0.5rem;">Buy a Gift Card</a>
+          </div>
+
+          <!-- Tutorial 5: overflow-y: auto on scrollable sidebar content -->
+          <div class="card">
+            <h3>In Season Now</h3>
+            <div class="scrollable-sidebar" aria-label="Flowers in season">
+              <ul style="list-style:none;padding:0;">
+                <li>&#127801; Dahlias &mdash; peak season</li>
+                <li>&#127801; Chrysanthemums &mdash; peak season</li>
+                <li>&#127801; Marigolds &mdash; available</li>
+                <li>&#127801; Cosmos &mdash; available</li>
+                <li>&#127801; Asters &mdash; limited</li>
+                <li>&#127801; Anemones &mdash; limited</li>
+                <li>&#127801; Ranunculus &mdash; arriving soon</li>
+                <li>&#127801; Peonies &mdash; out of season</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card mt-1">
+            <h3>Hours</h3>
+            <!-- Tutorial 2: <dl> for key-value hours listing -->
+            <dl style="font-size:0.9rem;">
+              <dt>Mon &ndash; Fri</dt>
+              <!-- Tutorial 1: &ndash; = – en dash character reference -->
+              <dd>9&nbsp;am &ndash; 6&nbsp;pm</dd>
+              <dt>Saturday</dt>
+              <dd>9&nbsp;am &ndash; 4&nbsp;pm</dd>
+              <dt>Sunday</dt>
+              <dd>Closed</dd>
+            </dl>
+          </div>
+        </aside>
+
+      </div><!-- /.content-sidebar -->
+    </section>
+
+    <!-- ============================================================
+         IMAGE GALLERY — FLEXBOX
+         Tutorial 2: <figure> and <figcaption> semantic elements
+         layout.css: .gallery flex layout
+         formatting.css: .gallery img contextual selector
+    ============================================================ -->
+    <section class="wrapper" aria-labelledby="gallery-heading">
+      <h2 id="gallery-heading" class="text-center">Gallery</h2>
+      <p class="text-center">A peek inside our studio and recent creations.</p>
+
+      <!-- Tutorial 5: Flexbox gallery — wraps to responsive columns -->
+      <div class="gallery" role="list">
+
+        <figure class="gallery-item" role="listitem">
+          <!-- Tutorial 1: Inline image — src, alt, width, height -->
+          <img
+            src="https://images.unsplash.com/photo-1518895312237-a9e23508077d?w=500&q=75"
+            alt="Florist hands wrapping a bouquet with kraft paper and twine"
+            width="500" height="350" loading="lazy" />
+          <!-- Tutorial 2: <figcaption> associated with <figure> -->
+          <figcaption class="text-center" style="padding:0.4rem 0;font-size:0.85rem;">
+            Hand-wrapping with love
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item" role="listitem">
+          <img
+            src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=500&q=75"
+            alt="Colorful wildflower bouquet resting on a wooden table"
+            width="500" height="350" loading="lazy" />
+          <figcaption class="text-center" style="padding:0.4rem 0;font-size:0.85rem;">
+            Wildflower collection
+          </figcaption>
+        </figure>
+
+        <figure class="gallery-item" role="listitem">
+          <img
+            src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?w=500&q=75"
+            alt="Wedding arch decorated with lush greenery and white florals"
+            width="500" height="350" loading="lazy" />
+          <figcaption class="text-center" style="padding:0.4rem 0;font-size:0.85rem;">
+            Wedding arch design
+          </figcaption>
+        </figure>
+
+      </div><!-- /.gallery -->
+    </section>
+
+    <!-- ============================================================
+         TESTIMONIALS — FLEXBOX
+         Tutorial 2: <section> semantic element
+         layout.css: .testimonials flex row
+    ============================================================ -->
+    <section class="wrapper" aria-labelledby="testimonials-heading"
+      style="padding-bottom:3rem;">
+      <h2 id="testimonials-heading" class="text-center">What Charlotte Says</h2>
+
+      <div class="testimonials">
+        <div class="testimonial-card">
+          <!-- Tutorial 2: <blockquote> semantic element for testimonial -->
+          <blockquote>
+            &ldquo;The arrangement for my mother&rsquo;s birthday was absolutely stunning.
+            The team captured exactly what I envisioned &mdash; I will not go anywhere else!&rdquo;
+          </blockquote>
+          <p style="margin-top:0.75rem;font-weight:700;color:#2D5016;">
+            &mdash; Jasmine R., SouthPark
+          </p>
+          <!-- Tutorial 1: &#9733; = ★ star character reference -->
+          <p style="color:#C1694F;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        </div>
+
+        <div class="testimonial-card">
+          <blockquote>
+            &ldquo;Same-day delivery arrived in perfect condition. Freshest flowers I&rsquo;ve
+            ever received. Queen City Bloomsmith is the real deal!&rdquo;
+          </blockquote>
+          <p style="margin-top:0.75rem;font-weight:700;color:#2D5016;">
+            &mdash; Marcus T., NoDa
+          </p>
+          <p style="color:#C1694F;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        </div>
+
+        <div class="testimonial-card">
+          <blockquote>
+            &ldquo;They did every floral arrangement for our wedding. The ceremony and reception
+            looked like a fairy tale. Worth every penny!&rdquo;
+          </blockquote>
+          <p style="margin-top:0.75rem;font-weight:700;color:#2D5016;">
+            &mdash; Priya &amp; Devon K., Uptown Charlotte
+          </p>
+          <p style="color:#C1694F;">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        </div>
+      </div><!-- /.testimonials -->
+    </section>
+
+    <!-- ============================================================
+         CONTACT FORM
+         Tutorial 3: HTML form elements
+         Tutorial 2: input:focus pseudo-class (via formatting.css)
+         Tutorial 1: form metadata (action, method, label association)
+    ============================================================ -->
+    <section class="wrapper" id="contact" aria-labelledby="contact-heading"
+      style="background-color:#fff;border-radius:12px;padding:2.5rem;margin-bottom:2rem;">
+      <h2 id="contact-heading" class="text-center">Get in Touch</h2>
+      <p class="text-center">
+        Questions, custom orders, or event consultations &mdash; we&rsquo;d love to hear from you.
+      </p>
+
+      <!-- Tutorial 3: HTML form with semantic fieldsets and labels -->
+      <form action="#" method="post" novalidate style="max-width:580px;margin:0 auto;"
+        aria-label="Contact form">
+
+        <fieldset style="border:none;padding:0;margin:0;">
+          <legend class="sr-only">Contact Information</legend>
+
+          <!-- Tutorial 3: label + input association via for/id -->
+          <label for="full-name" style="font-weight:600;display:block;margin-bottom:0.25rem;">
+            Full Name <span aria-hidden="true" style="color:#C1694F;">&#42;</span>
+          </label>
+          <input type="text" id="full-name" name="full-name"
+            placeholder="Your full name" required autocomplete="name" />
+
+          <label for="email" style="font-weight:600;display:block;margin-bottom:0.25rem;">
+            Email Address <span aria-hidden="true" style="color:#C1694F;">&#42;</span>
+          </label>
+          <input type="email" id="email" name="email"
+            placeholder="you@example.com" required autocomplete="email" />
+
+          <label for="occasion" style="font-weight:600;display:block;margin-bottom:0.25rem;">
+            Occasion
+          </label>
+          <!-- Tutorial 3: <select> form element -->
+          <select id="occasion" name="occasion">
+            <option value="">Select an occasion&hellip;</option>
+            <!-- Tutorial 1: &hellip; = … ellipsis character reference -->
+            <option value="birthday">Birthday</option>
+            <option value="anniversary">Anniversary</option>
+            <option value="wedding">Wedding</option>
+            <option value="sympathy">Sympathy</option>
+            <option value="just-because">Just Because</option>
+            <option value="corporate">Corporate Event</option>
+            <option value="other">Other</option>
+          </select>
+
+          <label for="message" style="font-weight:600;display:block;margin-bottom:0.25rem;">
+            Message <span aria-hidden="true" style="color:#C1694F;">&#42;</span>
+          </label>
+          <!-- Tutorial 3: <textarea> form element -->
+          <textarea id="message" name="message" rows="5"
+            placeholder="Tell us about your vision&hellip;" required></textarea>
+
+          <!-- Tutorial 3: submit button -->
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Send Message &#9993;
+            <!-- Tutorial 1: &#9993; = ✉ envelope character reference -->
+          </button>
+        </fieldset>
+      </form>
+    </section>
+
+  </main><!-- /main -->
+
+  <!-- ============================================================
+       SITE FOOTER
+       Tutorial 2: <footer> semantic element
+       layout.css: .footer-grid CSS Grid
+  ============================================================ -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="wrapper">
+      <div class="footer-grid">
+
+        <div class="footer-col">
+          <h4>Queen City Bloomsmith</h4>
+          <p>
+            Charlotte&rsquo;s floral boutique &mdash; handcrafted arrangements,
+            same-day delivery, and bespoke event design.
+          </p>
+          <!-- Tutorial 1: Character references for social icons via Unicode -->
+          <p style="font-size:1.4rem;margin-top:0.75rem;letter-spacing:0.3em;">
+            <a href="#" aria-label="Facebook">&#128218;</a>&nbsp;
+            <a href="#" aria-label="Instagram">&#128247;</a>&nbsp;
+            <a href="#" aria-label="Pinterest">&#128204;</a>
+            <!-- Tutorial 1: &nbsp; non-breaking space between icons -->
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <!-- Tutorial 2: <ul> list in footer, child selector styling in layout.css -->
+          <ul style="list-style:none;padding:0;">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="shop.html#events">Events &amp; Weddings</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visit Us</h4>
+          <!-- Tutorial 2: <address> semantic element for contact info -->
+          <address style="font-style:normal;line-height:2;">
+            3214 N Davidson St<br />
+            Charlotte, NC&nbsp;28205<br />
+            <a href="tel:+17045550192">(704) 555&ndash;0192</a><br />
+            <a href="mailto:hello@queencitybloomsmith.com">hello@queencitybloomsmith.com</a>
+            <!-- Tutorial 1: &ndash; en dash in phone number -->
+          </address>
+        </div>
+
+      </div><!-- /.footer-grid -->
+
+      <div class="footer-bottom">
+        <!-- Tutorial 1: &copy; copyright character reference | &reg; registered trademark -->
+        <p>
+          &copy; 2026 Queen City Bloomsmith&reg; &mdash; All Rights Reserved.
+          Designed with &#10084;&#65039; in Charlotte,&nbsp;NC.
+          <!-- Tutorial 1: &#10084; = ❤ heart character reference -->
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       INLINE JAVASCRIPT — Mobile nav toggle only
+       (No external dependencies; minimal JS for UX)
+  ============================================================ -->
+  <script>
+    const toggle = document.querySelector('.nav-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    toggle.addEventListener('click', function () {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', !expanded);
+      navLinks.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>
